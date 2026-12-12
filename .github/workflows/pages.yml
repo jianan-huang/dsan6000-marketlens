@@ -1,8 +1,5 @@
 name: Publish MarketLens report
 on:
-  push:
-    branches: [main]
-    paths: ['publish/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,7 +22,7 @@ jobs:
           import base64, hashlib, io, pathlib, zipfile
           chunks = sorted(pathlib.Path('publish').glob('site-*.b64'))
           raw = base64.b64decode(''.join(p.read_text().strip() for p in chunks), validate=True)
-          assert hashlib.sha256(raw).hexdigest() == '81c58cf5be9b28c7c1bee3742450913fe20cef1e7a168150ebadc6bc220c9ded'
+          assert hashlib.sha256(raw).hexdigest() == '74520d20270b0f069011d2320c62ec5a5f19e839bd251bc773c019fbecfb673d'
           zipfile.ZipFile(io.BytesIO(raw)).extractall('_site')
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
