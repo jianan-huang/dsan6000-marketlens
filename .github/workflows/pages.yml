@@ -1,5 +1,8 @@
 name: Publish MarketLens report
 on:
+  push:
+    branches: [main]
+    paths: ['publish/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
